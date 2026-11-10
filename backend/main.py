@@ -150,4 +150,9 @@ async def health():
 
 if __name__ == "__main__":
     port = int(os.getenv("PORT", 6101))
-    uvicorn.run("main:app", host="0.0.0.0", port=port, reload=True)
+    # Render 会自动设置 RENDER=true。reload 模式会多跑一个 reloader 进程，且它已经
+    # import 了整个 app，相当于内存翻倍，512MB 实例因此 OOM。线上不开 reload。
+    if os.getenv("RENDER"):
+        uvicorn.run(app, host="0.0.0.0", port=port)
+    else:
+        uvicorn.run("main:app", host="0.0.0.0", port=port, reload=True)
