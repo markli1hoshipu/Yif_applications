@@ -54,6 +54,13 @@ const projectGroups: ProjectGroup[] = [
 
 const publications = [
   {
+    title: "Scaling by Structure: What Forms Can Scaling Take in Embodied AI?",
+    venue: "Tech report, 1st place, 2026 BEHAVIOR Challenge",
+    arxiv: "",
+    link: "https://behavior1k-champion.com/",
+    tags: ["Coding Agents", "Long-Horizon Manipulation", "BEHAVIOR-1K"],
+  },
+  {
     title: "Self-CriTeach: LLM Self-Teaching and Self-Critiquing for Improving Robotic Planning via Automated Domain Generation",
     venue: "ICML 2026",
     arxiv: "arXiv:2509.21543",

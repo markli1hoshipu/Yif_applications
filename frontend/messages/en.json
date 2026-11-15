@@ -199,6 +199,17 @@
         "arxiv": "arXiv:2602.11291"
       },
       {
+        "title": "Scaling by Structure: What Forms Can Scaling Take in Embodied AI?",
+        "venue": "Technical report, 1st-place solution, 2026 BEHAVIOR Challenge",
+        "arxiv": "",
+        "link": "https://behavior1k-champion.com/"
+      },
+      {
+        "title": "RoboCoEvo: Expanding Robot Capabilities through Agent–Policy Co-Evolution",
+        "venue": "Manuscript, 2026",
+        "arxiv": ""
+      },
+      {
         "title": "Spatial Grafting: Grounding 3D Features for Flow-Matching Robot Policies",
         "venue": "arXiv",
         "arxiv": "arXiv:2609.35249"
