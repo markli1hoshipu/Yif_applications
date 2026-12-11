@@ -24,6 +24,14 @@
     "timeline": {
       "title": "我的历程",
       "subtitle": "我的学术和职业经历时间线"
+    },
+    "robotDemo": {
+      "hint": "点击物体抓起，再点击桌面或另一个物体放下；拖动可旋转视角",
+      "placeHint": "点击桌面或另一个物体，把 {name} 放上去",
+      "captionModel": "UR5e · Robotiq 2F-85",
+      "captionTech": "实时逆解与物理仿真",
+      "planTitle": "PDDL 规划",
+      "aria": "可交互的 UR5e 机械臂堆积木演示"
     }
   },
   "timeline": {

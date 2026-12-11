@@ -24,6 +24,14 @@
     "timeline": {
       "title": "My Journey",
       "subtitle": "A timeline of my academic and professional experience"
+    },
+    "robotDemo": {
+      "hint": "Click an object to pick it up, then click where to place it · drag to rotate the view",
+      "placeHint": "Click the table or another object to place {name}",
+      "captionModel": "UR5e · Robotiq 2F-85",
+      "captionTech": "live IK + physics",
+      "planTitle": "PDDL plan",
+      "aria": "Interactive UR5e robot arm stacking blocks"
     }
   },
   "timeline": {

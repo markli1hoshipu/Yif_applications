@@ -15,6 +15,7 @@ import { Badge } from "@/components/ui/badge";
 import { useTranslations } from "next-intl";
 import { Timeline, TimelineEntry } from "@/components/Timeline";
 import { ParticleCanvas } from "@/components/ParticleCanvas";
+import { RobotArmDemo } from "@/components/RobotArmDemo";
 
 const GitHubIcon = () => (
   <svg className="h-5 w-5" viewBox="0 0 24 24" fill="currentColor" aria-label="GitHub">
@@ -103,7 +104,7 @@ export default function Home() {
       <ParticleCanvas />
 
       {/* ── Hero ── */}
-      <section className="py-12 md:py-16">
+      <section className="relative z-10 grid items-center gap-4 py-12 md:py-16 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,1fr)] lg:py-10">
         <motion.div
           initial={{ opacity: 0, y: 24 }}
           animate={{ opacity: 1, y: 0 }}
@@ -187,6 +188,8 @@ export default function Home() {
           </div>
 
         </motion.div>
+
+        <RobotArmDemo className="h-[340px] sm:h-[420px] lg:h-[500px]" />
       </section>
 
       {/* ── About ── */}
