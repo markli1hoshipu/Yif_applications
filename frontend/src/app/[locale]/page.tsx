@@ -6,7 +6,7 @@ import {
   Download,
   FlaskConical, FileText, Trophy,
   Briefcase, Cpu, Code2, Globe, Server, Wrench,
-  MapPin, Calendar, ExternalLink, GraduationCap,
+  MapPin, Calendar, GraduationCap,
 } from "lucide-react";
 import Image from "next/image";
 import { Button } from "@/components/ui/button";
@@ -16,6 +16,7 @@ import { useTranslations } from "next-intl";
 import { Timeline, TimelineEntry } from "@/components/Timeline";
 import { ParticleCanvas } from "@/components/ParticleCanvas";
 import { RobotArmDemo } from "@/components/RobotArmDemo";
+import { PublicationList, type Publication } from "@/components/PublicationList";
 
 const GitHubIcon = () => (
   <svg className="h-5 w-5" viewBox="0 0 24 24" fill="currentColor" aria-label="GitHub">
@@ -85,12 +86,8 @@ export default function Home() {
     return () => clearInterval(interval);
   }, [subtitles.length]);
 
-  const publications = ta.raw("publications") as Array<{
-    title: string;
-    venue: string;
-    arxiv: string;
-    link?: string;
-  }>;
+  const publications = ta.raw("publications") as Publication[];
+  const publicationGroups = ta.raw("publicationGroups") as Record<Publication["group"], string>;
 
   const skills = {
     languages: ta.raw("skills.languages") as string[],
@@ -284,48 +281,7 @@ export default function Home() {
           transition={{ duration: 0.6 }}
         >
           <SectionHeader icon={FileText} title={ta("publicationsTitle")} />
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
-            {publications.map((pub, index) => (
-              <motion.div
-                key={index}
-                initial={{ opacity: 0, y: 16 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.35, delay: index * 0.05 }}
-              >
-                <Card className="h-full hover:shadow-md transition-shadow">
-                  <CardHeader className="pb-2 pt-4 px-4">
-                    <CardTitle className="text-sm leading-snug">{pub.title}</CardTitle>
-                  </CardHeader>
-                  <CardContent className="px-4 pb-4">
-                    <div className="flex flex-wrap items-center gap-1.5">
-                      <Badge variant="outline" className="text-xs whitespace-normal shrink max-w-full h-auto text-left rounded-md">{pub.venue}</Badge>
-                      {pub.link && (
-                        <a
-                          href={pub.link}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="text-xs text-primary hover:underline flex items-center gap-0.5"
-                        >
-                          Project <ExternalLink className="h-3 w-3" />
-                        </a>
-                      )}
-                      {pub.arxiv && (
-                        <a
-                          href={`https://arxiv.org/abs/${pub.arxiv.replace("arXiv:", "")}`}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="text-xs text-muted-foreground hover:text-primary hover:underline flex items-center gap-0.5"
-                        >
-                          {pub.arxiv} <ExternalLink className="h-3 w-3" />
-                        </a>
-                      )}
-                    </div>
-                  </CardContent>
-                </Card>
-              </motion.div>
-            ))}
-          </div>
+          <PublicationList publications={publications} groupTitles={publicationGroups} />
         </motion.div>
       </section>
 

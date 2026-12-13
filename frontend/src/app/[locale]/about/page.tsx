@@ -17,11 +17,11 @@ import {
   Wrench,
   MapPin,
   Calendar,
-  ExternalLink,
   Download,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useTranslations } from "next-intl";
+import { PublicationList, type Publication } from "@/components/PublicationList";
 
 const researchIds = ["rvl", "huawei", "crl"];
 const workIds = ["prelude", "robotics", "yif"];
@@ -38,11 +38,8 @@ export default function About() {
     tools: t.raw("skills.tools") as string[],
   };
 
-  const publications = t.raw("publications") as Array<{
-    title: string;
-    venue: string;
-    arxiv: string;
-  }>;
+  const publications = t.raw("publications") as Publication[];
+  const publicationGroups = t.raw("publicationGroups") as Record<Publication["group"], string>;
 
   return (
     <div className="container mx-auto px-4 sm:px-6 lg:px-8 py-12">
@@ -200,41 +197,7 @@ export default function About() {
                 <FileText className="h-6 w-6 text-primary" />
                 <h2 className="text-2xl font-bold">{t("publicationsTitle")}</h2>
               </div>
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                {publications.map((pub, index) => (
-                  <motion.div
-                    key={index}
-                    initial={{ opacity: 0, y: 20 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true }}
-                    transition={{ duration: 0.4, delay: index * 0.1 }}
-                  >
-                    <Card className="h-full hover:shadow-md transition-shadow">
-                      <CardHeader className="pb-2">
-                        <CardTitle className="text-base leading-tight">
-                          {pub.title}
-                        </CardTitle>
-                      </CardHeader>
-                      <CardContent>
-                        <div className="flex flex-wrap items-center gap-2">
-                          <Badge variant="outline" className="whitespace-normal shrink max-w-full h-auto text-left rounded-md">{pub.venue}</Badge>
-                          {pub.arxiv && (
-                            <a
-                              href={`https://arxiv.org/abs/${pub.arxiv.replace("arXiv:", "")}`}
-                              target="_blank"
-                              rel="noopener noreferrer"
-                              className="text-xs text-primary hover:underline flex items-center gap-1"
-                            >
-                              {pub.arxiv}
-                              <ExternalLink className="h-3 w-3" />
-                            </a>
-                          )}
-                        </div>
-                      </CardContent>
-                    </Card>
-                  </motion.div>
-                ))}
-              </div>
+              <PublicationList publications={publications} groupTitles={publicationGroups} />
             </section>
 
             {/* Awards Section */}
