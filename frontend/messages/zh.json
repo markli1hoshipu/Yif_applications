@@ -147,7 +147,7 @@
           "The North Star 团队 BEHAVIOR Challenge 系统的主要贡献者：CoRL 2026 第一名（Q score 0.683；100 个家务任务的完整成功率 48.2%），此前在 NeurIPS 2025 获第四名。搭建了 agentic harness，用基于能力与历史表现的 policy card，在 VLA 策略和由 SAM6D、π0.5、TAMP 组成的 FSM pipeline 技能库之间分配任务。完成了 HiPhys-RSI 的概念验证：参数冻结的 VLM coding agent 把工具组合成代码 pipeline，并根据 rollout 视频和日志迭代修改；验证了它在全身控制和长程操作上的适用性。",
           "在 LIBERO-Plus 上对 VLA（π0.5、X-VLA）和世界动作模型（LingBot-VA、Fast-WAM、GE-Act、Cosmos-Policy）做了大规模鲁棒性评测，并按相同扰动协议搭建了双臂 benchmark RoboTwin 2.0-Plus。分析视觉、语言、物体布局和机器人初始状态扰动对两类模型的影响：WAM 对噪声、光照和布局更鲁棒（RoboTwin 2.0-Plus 上 74.2% 对 π0.5 的 58.6%），但相机视角和初始状态变化仍是难点。",
           "主导设计两个 benchmark，针对 VLA 与 WAM 评测中尚未解决的问题：杂乱环境下的安全操作，以及对未来动态的预判。RoboPRO 包含 80 个双臂任务、1.6 万条示范和接触安全指标；RoboDyna 包含 30 个动态任务，用同步与异步两种评测协议单独考察推理延迟的影响。两篇分别被 NeurIPS 2026 和 RSS 2026 workshop 接收。",
-          "提出 Agentic Adversarial Harness（A²H）：coding agent 自己设计能击败自身机器人程序的任务变体，修复后把失败经验提炼成可迁移到新环境的 harness，真机首次尝试成功率从 15% 提升到 60%。参与开发 RoboHarness，把 VLA、WAM、RL 和 TAMP 策略作为 agentic 技能编排，并用记忆引导策略交接。A²H 被 CoRL 2026（Late Breaking Results）接收；RoboHarness 获 ECCV 2026 Agent in World Workshop 最佳论文奖（口头报告）。",
+          "提出 Agentic Adversarial Harness（A²H）：coding agent 自己设计能击败自身机器人程序的任务变体，修复后把失败经验提炼成可迁移到新环境的 harness，真机首次尝试成功率从 15% 提升到 60%。参与开发 RoboHarness，把 VLA、WAM、RL 和 TAMP 策略作为 agentic 技能编排，并用记忆引导策略交接。A²H 被 CoRL 2026（Late Breaking Results）接收；RoboHarness 被 ICLR 2027 接收，并获 ECCV 2026 Agent in World Workshop 最佳论文奖（口头报告）。",
           "Self-CriTeach 项目：在自动生成的 PDDL 领域上微调 LLM 做长程符号规划，结合思维链自教学和带约束的自评 RL，并对比多种训练方案。Qwen3-4B 的规划成功率从 26% 提升到 46%（GPT-4o 为 19%）；在真实 UR5e 机器人上达到 70%，PDDL 求解器为 40%。被 ICML 2026 接收。"
         ]
       },
@@ -189,6 +189,40 @@
         "group": "conference",
         "arxiv": "arXiv:2509.21543",
         "link": "https://markli1hoshipu.github.io/Plan_LLM/"
+      },
+      {
+        "title": "RoboHarness: Memory-Driven Orchestration of Heterogeneous Robot Policies for Long-Horizon Planning",
+        "authors": [
+          "J. Huang",
+          "Y. Hu",
+          "Z. Li",
+          "R. Qi",
+          "Y. Xiao",
+          "Z. Zhang",
+          "M. Coates",
+          "T. Cao",
+          "Y. Zhang"
+        ],
+        "venue": "ICLR 2027",
+        "group": "conference",
+        "award": "ECCV 2026 Agent in World Workshop 最佳论文奖（口头报告）",
+        "arxiv": "arXiv:2607.18060"
+      },
+      {
+        "title": "Spatial Grafting: Grounding 3D Features for Flow-Matching Robot Policies",
+        "authors": [
+          "D. Liu",
+          "Y. Wu",
+          "M. Asadi",
+          "Z. Li",
+          "J. Huang",
+          "Y. Xiao",
+          "T. Cao",
+          "Y. Zhang"
+        ],
+        "venue": "ICLR 2027",
+        "group": "conference",
+        "arxiv": "arXiv:2609.35249"
       },
       {
         "title": "How VLAs (Really) Work In Open-World Environments",
@@ -234,24 +268,6 @@
         "group": "conference",
         "note": "早期版本发表于 CoRL 2025 Robot Data Workshop",
         "arxiv": "arXiv:2511.22777"
-      },
-      {
-        "title": "RoboHarness: Memory-Driven Orchestration of Heterogeneous Robot Policies for Long-Horizon Planning",
-        "authors": [
-          "J. Huang",
-          "Y. Hu",
-          "Z. Li",
-          "R. Qi",
-          "Y. Xiao",
-          "Z. Zhang",
-          "M. Coates",
-          "T. Cao",
-          "Y. Zhang"
-        ],
-        "venue": "ECCV 2026 Workshop on Agent in World",
-        "group": "workshop",
-        "award": "口头报告，最佳论文奖",
-        "arxiv": "arXiv:2607.18060"
       },
       {
         "title": "RoboDyna: A Benchmark for Evaluating Robotic Manipulation under Physically Grounded Dynamics",
@@ -328,22 +344,6 @@
         ],
         "venue": "论文稿，2026",
         "group": "preprint"
-      },
-      {
-        "title": "Spatial Grafting: Grounding 3D Features for Flow-Matching Robot Policies",
-        "authors": [
-          "D. Liu",
-          "Y. Wu",
-          "M. Asadi",
-          "Z. Li",
-          "J. Huang",
-          "Y. Xiao",
-          "T. Cao",
-          "Y. Zhang"
-        ],
-        "venue": "arXiv, 2026",
-        "group": "preprint",
-        "arxiv": "arXiv:2609.35249"
       },
       {
         "title": "StageGuard: Learning Stage Transitions for Long-Horizon Robot Tasks via Agentic Distillation",

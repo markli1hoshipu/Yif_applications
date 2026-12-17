@@ -147,7 +147,7 @@
           "Major contributor to The North Star's BEHAVIOR Challenge system: 1st place at CoRL 2026 (Q score 0.683; 48.2% full-task success on 100 household tasks), after 4th place at NeurIPS 2025. Built the agentic harness, whose capability- and history-based policy cards route tasks among VLA policies and a skill library of FSM pipelines combining SAM6D, π0.5, and TAMP. Built the HiPhys-RSI proof of concept, where a frozen-VLM coding agent composes tools into code pipelines and revises them from rollout videos and logs, and validated it for whole-body control and long-horizon manipulation.",
           "Conducted large-scale robustness evaluations of VLAs (π0.5, X-VLA) and world action models (LingBot-VA, Fast-WAM, GE-Act, Cosmos-Policy) on LIBERO-Plus, and built RoboTwin 2.0-Plus, a dual-arm benchmark with the same perturbation protocol. Analyzed how vision, language, object layout, and robot initial-state perturbations affect each model family: WAMs are more robust to noise, lighting, and layout (74.2% vs. 58.6% for π0.5 on RoboTwin 2.0-Plus), while camera and initial-state shifts remain hard.",
           "Led the design of two benchmarks for open problems in VLA and WAM evaluation, safe manipulation under clutter and anticipation of future dynamics: RoboPRO, 80 bimanual tasks with 16K demonstrations and safety-aware contact metrics; and RoboDyna, 30 dynamic tasks with synchronized and asynchronous evaluation protocols that isolate the effect of inference latency. Accepted at the NeurIPS 2026 and RSS 2026 workshops.",
-          "Proposed the Agentic Adversarial Harness (A²H): a coding agent designs task variations that break its own robot programs, repairs them, and distills the failures into a reusable harness that transfers to unseen environments, raising real-robot first-attempt success from 15% to 60%. Co-developed RoboHarness, which orchestrates VLA, WAM, RL, and TAMP policies as agentic skills with memory-guided handoffs. A²H was accepted at CoRL 2026 (Late Breaking Results); RoboHarness received the Best Paper Award (oral) at the ECCV 2026 Workshop on Agent in World.",
+          "Proposed the Agentic Adversarial Harness (A²H): a coding agent designs task variations that break its own robot programs, repairs them, and distills the failures into a reusable harness that transfers to unseen environments, raising real-robot first-attempt success from 15% to 60%. Co-developed RoboHarness, which orchestrates VLA, WAM, RL, and TAMP policies as agentic skills with memory-guided handoffs. A²H was accepted at CoRL 2026 (Late Breaking Results); RoboHarness was accepted at ICLR 2027 and received the Best Paper Award (oral) at the ECCV 2026 Workshop on Agent in World.",
           "For the Self-CriTeach project, fine-tuned LLMs for long-horizon symbolic planning on self-generated PDDL domains with chain-of-thought self-teaching and self-critiquing constrained RL, and compared training recipes. Raised Qwen3-4B planning success from 26% to 46% (above GPT-4o at 19%); on a real UR5e robot it reached 70% vs. 40% for a PDDL solver. Accepted at ICML 2026."
         ]
       },
@@ -189,6 +189,40 @@
         "group": "conference",
         "arxiv": "arXiv:2509.21543",
         "link": "https://markli1hoshipu.github.io/Plan_LLM/"
+      },
+      {
+        "title": "RoboHarness: Memory-Driven Orchestration of Heterogeneous Robot Policies for Long-Horizon Planning",
+        "authors": [
+          "J. Huang",
+          "Y. Hu",
+          "Z. Li",
+          "R. Qi",
+          "Y. Xiao",
+          "Z. Zhang",
+          "M. Coates",
+          "T. Cao",
+          "Y. Zhang"
+        ],
+        "venue": "ICLR 2027",
+        "group": "conference",
+        "award": "Best Paper Award (oral), ECCV 2026 Workshop on Agent in World",
+        "arxiv": "arXiv:2607.18060"
+      },
+      {
+        "title": "Spatial Grafting: Grounding 3D Features for Flow-Matching Robot Policies",
+        "authors": [
+          "D. Liu",
+          "Y. Wu",
+          "M. Asadi",
+          "Z. Li",
+          "J. Huang",
+          "Y. Xiao",
+          "T. Cao",
+          "Y. Zhang"
+        ],
+        "venue": "ICLR 2027",
+        "group": "conference",
+        "arxiv": "arXiv:2609.35249"
       },
       {
         "title": "How VLAs (Really) Work In Open-World Environments",
@@ -234,24 +268,6 @@
         "group": "conference",
         "note": "Earlier version at CoRL 2025 Robot Data Workshop",
         "arxiv": "arXiv:2511.22777"
-      },
-      {
-        "title": "RoboHarness: Memory-Driven Orchestration of Heterogeneous Robot Policies for Long-Horizon Planning",
-        "authors": [
-          "J. Huang",
-          "Y. Hu",
-          "Z. Li",
-          "R. Qi",
-          "Y. Xiao",
-          "Z. Zhang",
-          "M. Coates",
-          "T. Cao",
-          "Y. Zhang"
-        ],
-        "venue": "ECCV 2026 Workshop on Agent in World",
-        "group": "workshop",
-        "award": "Oral, Best Paper Award",
-        "arxiv": "arXiv:2607.18060"
       },
       {
         "title": "RoboDyna: A Benchmark for Evaluating Robotic Manipulation under Physically Grounded Dynamics",
@@ -328,22 +344,6 @@
         ],
         "venue": "Manuscript, 2026",
         "group": "preprint"
-      },
-      {
-        "title": "Spatial Grafting: Grounding 3D Features for Flow-Matching Robot Policies",
-        "authors": [
-          "D. Liu",
-          "Y. Wu",
-          "M. Asadi",
-          "Z. Li",
-          "J. Huang",
-          "Y. Xiao",
-          "T. Cao",
-          "Y. Zhang"
-        ],
-        "venue": "arXiv, 2026",
-        "group": "preprint",
-        "arxiv": "arXiv:2609.35249"
       },
       {
         "title": "StageGuard: Learning Stage Transitions for Long-Horizon Robot Tasks via Agentic Distillation",
